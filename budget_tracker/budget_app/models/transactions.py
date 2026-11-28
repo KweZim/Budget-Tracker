@@ -2,9 +2,15 @@ import datetime as dt
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-@dataclass
+@dataclass(frozen=True)
 class Transaction:
     amount: Decimal
     category: str
     description: str
     date: dt.date = field(default_factory=dt.date.today)
+
+    def __post_init__(self):
+        if self.amount == 0:
+            raise ValueError("Amount cannot be zero.")
+        if not self.category.strip():
+            raise ValueError("Category cannot be empty.")
