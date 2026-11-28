@@ -14,3 +14,11 @@ class Transaction:
             raise ValueError("Amount cannot be zero.")
         if not self.category.strip():
             raise ValueError("Category cannot be empty.")
+
+    @property
+    def is_income(self) -> bool:
+        return self.amount > 0
+
+    @property
+    def is_expense(self) -> bool:
+        return self.amount < 0    
