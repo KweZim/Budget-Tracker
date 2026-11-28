@@ -6,7 +6,7 @@ from decimal import Decimal
 class Transaction:
     amount: Decimal
     category: str
-    description: str
+    description: str = ""
     date: dt.date = field(default_factory=dt.date.today)
 
     def __post_init__(self):
@@ -15,10 +15,11 @@ class Transaction:
         if not self.category.strip():
             raise ValueError("Category cannot be empty.")
 
-    @property
-    def is_income(self) -> bool:
-        return self.amount > 0
 
     @property
     def is_expense(self) -> bool:
-        return self.amount < 0    
+        return self.amount < 0
+
+    @property
+    def is_income(self) -> bool:
+        return self.amount > 0    
