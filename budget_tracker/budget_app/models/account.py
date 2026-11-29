@@ -36,3 +36,16 @@ class Account:
                     and (year is None or t.date.year == year)
                     and (month is None or t.date.month == month)), Decimal("0"),
                     )
+
+    def to_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "transactions": [t.to_dict() for t in self._transactions],
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Account":
+        account = cls(data["name"])
+        for item in data["transactions"]:
+            account.add_transaction(Transaction.from_dict(item))
+            return account
