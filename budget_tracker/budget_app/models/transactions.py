@@ -27,3 +27,20 @@ class Transaction:
     @property
     def is_income(self) -> bool:
         return self.amount > 0    
+
+    def to_dict(self) -> dict:
+        return {
+            "amount": str(self.amount),
+            "category": self.category,
+            "description": self.description,
+            "date": self.date.isoformat(),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Transaction":
+        return cls(
+            amount = Decimal(data["amount"]),
+            category = data["category"],
+            description = data.get("description", ""),
+            date = dt.date.fromisoformat(data["date"]),
+        )
