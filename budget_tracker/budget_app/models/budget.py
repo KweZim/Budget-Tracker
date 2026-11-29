@@ -1,0 +1,23 @@
+from decimal import Decimal
+
+from .account import Account
+from .transactions import normalize_category
+
+
+class Budget:
+    def __init__(self, category: str, limit):
+        self.category = normalize_category(category)
+        self.limit = Decimal(str(limit))
+        if not self.category:
+            raise ValueError("Category cannot be empty.")
+        if self.limit <= 0:
+            raise ValueError("Budget limit must be positive.")
+
+    def spent(self, account: Account, year: int, month: int)  -> Decimal:
+        return account.spent_on(self.category, year, month)
+
+    def remaining(self, account: Account, year: int, month: int) -> Decimal:
+        return self.limit - self.spent(account, year, month)
+
+    def is_exceeded(self, account: Account, year: int, month: int) -> bool:
+        return self.remaining(account, year, month) < 0   
