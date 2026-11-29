@@ -2,6 +2,9 @@ import datetime as dt
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+def normalize_category(name: str) -> str:
+    return name.strip().title()
+
 @dataclass(frozen=True)
 class Transaction:
     amount: Decimal
@@ -10,9 +13,10 @@ class Transaction:
     date: dt.date = field(default_factory=dt.date.today)
 
     def __post_init__(self):
+        object.__setattr__(self, "category", normalize_category(self.category))
         if self.amount == 0:
             raise ValueError("Amount cannot be zero.")
-        if not self.category.strip():
+        if not self.category:
             raise ValueError("Category cannot be empty.")
 
 
