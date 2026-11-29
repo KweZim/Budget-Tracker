@@ -21,3 +21,13 @@ class Budget:
 
     def is_exceeded(self, account: Account, year: int, month: int) -> bool:
         return self.remaining(account, year, month) < 0   
+
+    def to_dict(self) -> dict:
+        return {
+            "category": self.category,
+            "limit": str(self.limit)
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Budget":
+        return cls(data["category"], data["limit"])
