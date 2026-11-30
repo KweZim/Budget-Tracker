@@ -41,4 +41,20 @@ class BudgetTracker:
         self._save()
         return budget
 
-    
+    def budget_statuses(self, year: int | None = None,
+                        month: int | None = None) -> list[BudgetStatus]:
+        today = dt.date.today()
+        year, month = year or today.year, month or today.month
+        return [b.status(self._account, year, month) for b in self._budgets.values()]
+
+
+    @property
+    def accout(self) -> Account:
+        return self._account
+
+    @property
+    def balance(self) -> Decimal:
+        return self._account.balance
+
+    def _save(self) -> None:
+        self._storage.save(self._account, self._budgets)
