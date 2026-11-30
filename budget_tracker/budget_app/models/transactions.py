@@ -1,6 +1,12 @@
 import datetime as dt
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+
+def to_decimal(value) -> Decimal:
+    try:
+        return Decimal(str(value)).quantize(Decimal("0.01"))
+    except InvalidOperation:
+        raise ValueError(f"Invalid amount: {value!r}") from None
 
 def normalize_category(name: str) -> str:
     return name.strip().title()
