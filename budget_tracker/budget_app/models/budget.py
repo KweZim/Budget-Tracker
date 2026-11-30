@@ -1,13 +1,28 @@
 from decimal import Decimal
 
 from .account import Account
-from .transactions import normalize_category
+from .transactions import normalize_category, to_decimal
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class BudgetStatus:
+    category: str
+    limit: Decimal
+    spent: Decimal
+
+    @property
+    def remaining(self) -> Decimal:
+        return self.limit - self.spent
+
+    @property
+    def exceeded(self) -> bool:
+        return self.remaining < 0
 
 
 class Budget:
     def __init__(self, category: str, limit):
         self.category = normalize_category(category)
-        self.limit = Decimal(str(limit))
+        self.limit = to_decimal(limit)
         if not self.category:
             raise ValueError("Category cannot be empty.")
         if self.limit <= 0:
