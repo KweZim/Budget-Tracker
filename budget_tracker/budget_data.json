@@ -13,8 +13,19 @@
         "category": "Food",
         "description": "Groceries",
         "date": "2026-11-30"
+      },
+      {
+        "amount": "-200.00",
+        "category": "Food",
+        "description": "Friends",
+        "date": "2026-11-30"
       }
     ]
   },
-  "budgets": []
+  "budgets": [
+    {
+      "category": "Food",
+      "limit": "200.00"
+    }
+  ]
 }

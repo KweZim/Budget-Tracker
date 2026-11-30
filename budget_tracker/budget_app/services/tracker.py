@@ -49,7 +49,7 @@ class BudgetTracker:
 
 
     @property
-    def accout(self) -> Account:
+    def account(self) -> Account:
         return self._account
 
     @property
