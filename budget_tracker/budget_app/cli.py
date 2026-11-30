@@ -15,7 +15,7 @@ class CLI:
         self.tracker = tracker
         self._in = input_fn
         self._out = print_fn
-        self._action = {
+        self._actions = {
             "1": self.add_income,
             "2": self.add_expense,
         }
@@ -43,7 +43,7 @@ class CLI:
 
     def _ask_transaction(self):
         amount = self._in("Amount: ")
-        category = self._in("Category")
+        category = self._in("Category: ")
         description = self._in("Description (optional): ")
         return amount, category, description, self._ask_date()
 

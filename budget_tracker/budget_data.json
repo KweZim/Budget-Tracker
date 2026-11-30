@@ -1,0 +1,20 @@
+{
+  "account": {
+    "name": "Main",
+    "transactions": [
+      {
+        "amount": "1000.00",
+        "category": "Salary",
+        "description": "Pay",
+        "date": "2026-11-30"
+      },
+      {
+        "amount": "-45.50",
+        "category": "Food",
+        "description": "Groceries",
+        "date": "2026-11-30"
+      }
+    ]
+  },
+  "budgets": []
+}
