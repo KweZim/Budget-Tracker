@@ -46,3 +46,6 @@ class Budget:
     @classmethod
     def from_dict(cls, data: dict) -> "Budget":
         return cls(data["category"], data["limit"])
+
+    def status(self, account: Account, year: int, month: int) -> BudgetStatus:
+        return BudgetStatus(self.category, self.limit, self.spent(account, year, month))
