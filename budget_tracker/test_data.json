@@ -1,0 +1,25 @@
+{
+  "account": {
+    "name": "My Account",
+    "transactions": [
+      {
+        "amount": "1000",
+        "category": "Salary",
+        "description": "Pay",
+        "date": "2026-12-01"
+      },
+      {
+        "amount": "-500",
+        "category": "Rent",
+        "description": "Paid",
+        "date": "2026-12-03"
+      }
+    ]
+  },
+  "budgets": [
+    {
+      "category": "Rent",
+      "limit": "500"
+    }
+  ]
+}

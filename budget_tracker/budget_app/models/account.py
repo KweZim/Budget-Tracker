@@ -48,4 +48,4 @@ class Account:
         account = cls(data["name"])
         for item in data["transactions"]:
             account.add_transaction(Transaction.from_dict(item))
-            return account
+        return account
