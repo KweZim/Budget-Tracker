@@ -6,6 +6,9 @@ MENU = """
 === Budget Tracker ===
 1. Add income
 2. Add expense
+3. List transactions
+4. Set monthly budget
+5. Budget status (this month)
 0. Quit
 """
 
@@ -18,6 +21,9 @@ class CLI:
         self._actions = {
             "1": self.add_income,
             "2": self.add_expense,
+            "3": self.list_transactions,
+            "4": self.set_budget,
+            "5": self.budget_status,
         }
 
     def run(self) -> None:
@@ -54,3 +60,24 @@ class CLI:
     def add_expense(self) -> None:
         t = self.tracker.add_expense(*self._ask_transaction())
         self._out(f"Added expense {-t.amount:.2f} to {t.category}.")
+
+    def list_transactions(self) -> None:
+        transactions = self.tracker.account.transactions
+        if not transactions:
+            self._out("No transactions yet.")
+        for t in sorted(transactions, key=lambda t: t.date):
+            self._out(f"{t.date} {t.amount:>10.2f} {t.category:<15} {t.description}")    
+
+    def set_budget(self) -> None:
+        category = self._in("Category: ")
+        limit = self._in("Monthly limit: ")
+        b = self.tracker.set_budget(category, limit)
+        self._out(f"Budget for {b.category} set to {b.limit:.2f}.")
+
+    def budget_status(self) -> None:
+        statuses = self.tracker.budget_statuses()
+        if not statuses:
+            self._out("No budgets set.")
+        for s in statuses:
+            flag = " ** OVER BUDGET!! **" if s.exceeded else""
+            self._out(f"{s.category:<15} spent {s.spent:.2f} / {s.limit:.2f}{flag}")
