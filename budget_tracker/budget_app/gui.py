@@ -10,7 +10,7 @@ class BudgetApp(tk.Tk):
         super().__init__()
         self.tracker = tracker
         self.title("Budget Tracker")
-        self.geometry("600x400")
+        self.geometry("620x600")
 
         self.balance_var = tk.StringVar()
         ttk.Label(
@@ -18,6 +18,7 @@ class BudgetApp(tk.Tk):
         ).pack(pady=10)
 
         self._build_form()
+        self._build_table()
         self.refresh()
 
     def _build_form(self) -> None:
@@ -49,6 +50,31 @@ class BudgetApp(tk.Tk):
             ttk.Button(form, text= "Add", command = self.on_add).grid(
                 row = 5, column= 0, columnspan= 2, pady = 8
             )
+
+    def _build_table(self) -> None:
+        frame = ttk.LabelFrame(self, text= "Transaction", padding = 10)
+        frame.pack(fill= "both", expand= True, padx = 10, pady = 5)
+
+        columns = ("date", "category", "description", "amount")
+        self.table = ttk.Treeview(frame, columns= columns, show = "headings", height= 8)
+
+        settings = {
+            "date": ("Date", 90, "w"),
+            "category": ("category", 110, "w"),
+            "description": ("Description", 200, "w"),
+            "amount": ("Amount", 90, "e",)
+        }
+        for column, (title, width, anchor) in settings.items():
+            self.table.heading(column, text = title)
+            self.table.column(column, width= width, anchor= anchor)
+
+        self.table.tag_configure("expense", foreground= "#c0393b")
+        self.table.tag_configure("income", foreground= "#1e8449")
+
+        scrollbar = ttk.Scrollbar(frame, orient = "vertical", command = self.table.yview)
+        self.table.configure(yscrollcommand= scrollbar.set)
+        self.table.pack(side = "left", fill = "both", expand=True)
+        scrollbar.pack(side= "right", fill= "y")
 
     def on_add(self) -> None:
         try:
@@ -82,3 +108,16 @@ class BudgetApp(tk.Tk):
 
     def refresh(self) -> None:
         self.balance_var.set(f"Balance: {self.tracker.balance:.2f}")
+
+        self.table.delete(*self.table.get_children())
+        newest_first = sorted(
+            self.tracker.account.transactions, key = lambda t: t.date, reverse= True
+        )
+
+        for t in newest_first:
+            tag = "expense" if t.is_expense else "income"
+            self.table.insert(
+                "", "end",
+                values = (t.date.isoformat(), t.category, t.description, f"{t.amount:.2f}"),
+                tags = (tag,),
+            )
