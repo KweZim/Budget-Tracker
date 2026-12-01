@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+budget_data.json
+test_data.json
+tracker_test.json
